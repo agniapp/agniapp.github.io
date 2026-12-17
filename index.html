@@ -31,6 +31,14 @@ ol{margin:28px 0 0;padding:0;list-style:none;counter-reset:e}
 ol li{counter-increment:e;display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
 ol li:before{content:counter(e);flex:none;width:30px;height:30px;border-radius:50%;background:#EBC66E;color:#1C1508;font-weight:800;display:grid;place-items:center}
 .note{color:#8f866f;font-size:13px;text-align:center;margin-top:30px}
+.payer{margin-top:16px;background:#2a2010;border:1px solid #3d3018;border-radius:20px;padding:20px;text-align:center}
+.payer h2{font-weight:800;font-size:22px;margin-bottom:4px}
+.payer p{color:#c9bfa9}
+.alias{display:flex;gap:8px;align-items:center;margin:14px 0 10px;background:#1C1508;border:1px solid #EBC66E;border-radius:14px;padding:10px 10px 10px 14px}
+.alias code{flex:1;min-width:0;font-family:ui-monospace,monospace;font-size:14px;color:#F7F3EA;word-break:break-all;text-align:left}
+.alias button{flex:none;font:inherit;font-weight:800;background:#EBC66E;color:#1C1508;border:0;border-radius:10px;padding:10px 14px}
+.moyens{font-size:13px}
+.tiktok{display:block;text-align:center;background:#F7F3EA;color:#1C1508;font-weight:800;text-decoration:none;padding:16px;border-radius:16px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -55,15 +63,36 @@ ol li:before{content:counter(e);flex:none;width:30px;height:30px;border-radius:5
     <a class="dl" href="https://github.com/agniapp/agniapp.github.io/releases/latest/download/Injoignable.apk">Installer</a>
   </section>
 
-  <div class="prix">Les 3 applications + SuiviData en cadeau<strong>5 000 FCFA</strong>Wave · Orange Money · MTN · Moov</div>
+  <div class="prix">Les 3 applications + SuiviData en cadeau<strong>5 000 FCFA</strong>Licence à vie</div>
+
+  <section class="payer" id="payer">
+    <h2>Payer</h2>
+    <p>Envoyez 5 000 FCFA à cet alias Wave (PI-SPI)</p>
+    <div class="alias"><code id="alias">6d107ae0-f574-428b-8af7-49e8ceef294c</code><button type="button" id="copier">Copier</button></div>
+    <p class="moyens">Wave · Orange Money · MTN · Moov</p>
+  </section>
 
   <ol>
     <li>Installez l'application. Android peut afficher un avertissement : c'est normal hors Play Store.</li>
-    <li>Envoyez-moi le code affiché par l'application.</li>
-    <li>Payez, et je vous envoie votre licence.</li>
+    <li>Payez 5 000 FCFA à l'alias ci-dessus.</li>
+    <li>Écrivez-moi en inbox sur TikTok avec le code affiché par l'application et la capture de votre paiement.</li>
+    <li>Je vous envoie votre licence.</li>
   </ol>
+  <a class="tiktok" href="https://www.tiktok.com/@4_four_00">M'écrire sur TikTok</a>
 
   <p class="note">Aucun compte, aucune publicité. Vos données restent sur votre téléphone.</p>
 </main>
+<script>
+document.getElementById('copier').addEventListener('click', function () {
+  var b = this, t = document.getElementById('alias').textContent;
+  function ok() { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier'; }, 2000); }
+  if (navigator.clipboard) { navigator.clipboard.writeText(t).then(ok, secours); } else { secours(); }
+  function secours() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('alias'));
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { document.execCommand('copy'); ok(); } catch (e) {}
+  }
+});
+</script>
 </body>
 </html>
